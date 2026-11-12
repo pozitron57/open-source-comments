@@ -148,7 +148,9 @@ function buildRows() {
 
 var rows = buildRows();
 var colTitle = {};
-KEYS.forEach(function (key, i) { colTitle[key] = (COLS[i] && COLS[i].title) || key; });
+KEYS.forEach(function (key, i) {
+  colTitle[key] = parseCell((COLS[i] && COLS[i].title) || key).text;
+});
 
 /* ── state ─────────────────────────────────────────────────────────── */
 
