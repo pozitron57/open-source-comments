@@ -8,6 +8,11 @@ Inspired by [staticsitegenerators.net](http://staticsitegenerators.net).
 
 - The data are stored in `data.yaml`. This file is edited manually.
 
+- When a repository is no longer publicly accessible, move its last known
+  record to [`unavailable.yaml`](unavailable.yaml). Record the last successful
+  check and the first failed check. The daily updater skips this file, and
+  the project's history stays in `apigh/history.json`.
+
 - `get_data.py` reads the GitHub and GitLab repositories from `data.yaml`,
   fetches the current repository metadata and latest commit through their APIs, then
   updates `data.yaml` for the following:
