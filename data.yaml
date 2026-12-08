@@ -48,7 +48,7 @@ isso:
     open_issues: 65
     last_committed: 2026‑11‑29
     docker: "?"
-    stars_dif: 3
+    stars_dif: 2
     paging: "no"
 
 
@@ -202,7 +202,7 @@ site_point_nested_comments:
     license: undefined
     stars_provider: github
 remark:
-    stars: 5659
+    stars: 5660
     source: "https://github.com/umputun/remark42"
     homepage: "https://remark42.com"
     name: "Remark42"
@@ -244,8 +244,8 @@ remark:
     static: "no"
     description: "Lightweight and privacy-focused"
     license: "MIT"
-    open_issues: 17
-    last_committed: 2026‑12‑06
+    open_issues: 19
+    last_committed: 2026‑12‑08
     stars_dif: 13
 
     stars_provider: github
@@ -431,7 +431,7 @@ coralproject_talk:
         and The New York Times"
     license: "NOASSERTION"
     open_issues: 64
-    last_committed: 2026‑12‑04
+    last_committed: 2026‑12‑07
     stars_dif: 3
 
     stars_provider: github
@@ -1103,7 +1103,7 @@ talkyard:
 
     stars_provider: github
 discourse:
-    stars: 48167
+    stars: 48168
     source: "https://github.com/discourse/discourse"
     homepage: "https://www.discourse.org"
     name: "Discourse"
@@ -1147,9 +1147,9 @@ discourse:
     description: "Isn’t designed as a comments engine, but can be used so. High hardware
         requirements"
     license: "GPL-2.0"
-    open_issues: 343
-    last_committed: 2026‑12‑07
-    stars_dif: 111
+    open_issues: 338
+    last_committed: 2026‑12‑08
+    stars_dif: 110
 
     stars_provider: github
 webpage_webmentions:
@@ -2599,7 +2599,7 @@ Waline:
     license: "GPL-2.0"
     open_issues: 58
     last_committed: 2026‑12‑06
-    stars_dif: 12
+    stars_dif: 11
 
     stars_provider: github
 Commentator:
@@ -2745,7 +2745,7 @@ Cusdis:
 
     stars_provider: github
 Twikoo:
-    stars: 2320
+    stars: 2319
     source: "https://github.com/twikoojs/twikoo"
     homepage: "https://twikoo.js.org/en/"
     name: "Twikoo"
@@ -2788,7 +2788,7 @@ Twikoo:
     license: "MIT"
     open_issues: 24
     last_committed: 2026‑12‑07
-    stars_dif: 3
+    stars_dif: 0
 
     stars_provider: github
 Artalk:
@@ -2834,7 +2834,7 @@ Artalk:
     description: ""
     license: "MIT"
     open_issues: 95
-    last_committed: 2026‑12‑05
+    last_committed: 2026‑12‑07
     stars_dif: 16
 
     stars_provider: github
@@ -2930,7 +2930,7 @@ Comentario:
         written in Go."
     license: "MIT"
     open_issues: 24
-    last_committed: "2026‑12‑05"
+    last_committed: "2026‑12‑07"
     stars_dif: 0
 
     stars_provider: gitlab
@@ -2981,8 +2981,8 @@ Garrul:
         no VPS, no database server, but Cloudflare only. Read more in a [post](https://sumguy.com/why-i-built-garrul/)
         by author."
     license: "Apache-2.0"
-    open_issues: 7
-    last_committed: "2026‑12‑03"
+    open_issues: 3
+    last_committed: "2026‑12‑07"
     stars_dif: 9
     stars_provider: github
 
@@ -2997,8 +2997,10 @@ Bulla:
     css_kB: 0
     language: "PHP, TypeScript"
     db: "SQLite, PostgreSQL"
-    moderation: "Approve, delete or mark as spam in the dashboard, by email or in Telegram"
-    mail_notification: "New comments for moderators and optional reply notifications for readers"
+    moderation: "Approve, delete or mark as spam in the dashboard, by email or in
+        Telegram"
+    mail_notification: "New comments for moderators and optional reply notifications
+        for readers"
     dependency: "Laravel, optional SMTP and Telegram bot"
     webmention: "no"
     rss: "Atom feeds for individual threads and recent comments across the site"
@@ -3026,8 +3028,8 @@ Bulla:
     rate_limit: "yes"
     paging: "no"
     static: "no"
-    description: "Imports comments from Isso, Disqus and WordPress. Moderators can reply
-        and manage comments directly in Telegram."
+    description: "Imports comments from Isso, Disqus and WordPress. Moderators can
+        reply and manage comments directly in Telegram."
     license: "MIT"
     open_issues: 18
     last_committed: "2026‑11‑29"
@@ -3046,7 +3048,8 @@ Diskus:
     language: "TypeScript (Bun, Preact)"
     db: "SQLite"
     moderation: "Optional pre-moderation, pinning, spam and trash folders"
-    mail_notification: "New comments for site owners and replies for commenters via SMTP"
+    mail_notification: "New comments for site owners and replies for commenters via
+        SMTP"
     dependency: "Bun, optional OAuth and SMTP"
     webmention: "no"
     rss: "no"
@@ -3142,7 +3145,8 @@ Bandurria:
     language: "Rust, JavaScript"
     db: "MySQL"
     moderation: "Approve or reject each comment via a link in an email"
-    mail_notification: "Moderators receive new comments. Readers can subscribe to replies from the site owner."
+    mail_notification: "Moderators receive new comments. Readers can subscribe to
+        replies from the site owner."
     dependency: "SMTP for moderation"
     webmention: "no"
     rss: "no"
@@ -3189,7 +3193,8 @@ OpenRemark:
     css_kB: 0
     language: "TypeScript (Next.js)"
     db: "PostgreSQL"
-    moderation: "Per-site teams can approve, reject or mark comments as spam and ban users"
+    moderation: "Per-site teams can approve, reject or mark comments as spam and ban
+        users"
     mail_notification: "New comments, replies and likes via SMTP"
     dependency: "Google OAuth for administrators and commenters"
     webmention: "no"
@@ -3266,8 +3271,8 @@ Momo:
     rate_limit: "yes"
     paging: "yes"
     static: "no"
-    description: "A multilingual Svelte widget with a choice of three server
-        implementations. The documentation is in Chinese."
+    description: "A multilingual Svelte widget with a choice of three server implementations.
+        The documentation is in Chinese."
     license: "MIT"
     open_issues: 0
     last_committed: "2026‑11‑30"
@@ -3314,8 +3319,8 @@ CWD:
     rate_limit: "yes"
     paging: "yes"
     static: "no"
-    description: "Cloudflare Workers Discuss runs in your Cloudflare account.
-        It imports comments from Twikoo and Artalk. The documentation is in Chinese."
+    description: "Cloudflare Workers Discuss runs in your Cloudflare account. It imports
+        comments from Twikoo and Artalk. The documentation is in Chinese."
     license: "Apache-2.0"
     open_issues: 2
     last_committed: "2026‑11‑05"
