@@ -863,57 +863,6 @@ jskomment:
 
     license: undefined
     stars_provider: github
-squabble:
-    stars: 1
-    source: "https://github.com/savaslabs/squabble"
-    homepage: "?"
-    name: "Squabble"
-    demo: "https://savaslabs.com/2016/10/25/deploy-jekyll-with-travis.html"
-    docker: "yes"
-    js_kB: ""
-    css_kB: ""
-    language: "php"
-    db: "SQLite"
-    moderation: "?"
-    mail_notification: "?"
-    dependency: "?"
-    webmention: "no"
-    rss: "?"
-    antispam: "?"
-    bad_words_list: "?"
-    use_cookies: "?"
-    avatar: "?"
-    markdown_support: "?"
-    nested_comments: "?"
-    provided_hosting: "?"
-    collapse_comments: "?"
-    display_images: "?"
-    sort: "?"
-    hide_long_threads: "?"
-    anonymous_comments: "?"
-    social_network_login: "?"
-    import_from_wordpress: "?"
-    import_from_disqus: "?"
-    english_documentation: "yes"
-    edit: "?"
-    vote: "?"
-    preview: "?"
-    updated: "2018&#8209;06&#8209;30"
-    created: "2015‑05‑13"
-    rate_limit: "?"
-    paging: "?"
-    description: ""
-    static: "no"
-    open_issues: 1
-    last_committed: 2018‑02‑02
-    stars_dif: 0
-
-    license: undefined
-    stars_provider: github
-    update_warning: 'Repository update failed: squabble (https://github.com/savaslabs/squabble):
-        API returned 404 for https://api.github.com/repos/savaslabs/squabble: {"message":"Not
-        Found","documentation_url":"https://docs.github.com/rest/repos/repos#get-a-repository","status":"404"}'
-    update_warning_at: '2026-12-07'
 sidecar:
     stars: 41
     source: "https://github.com/phauer/comment-sidecar"
@@ -3035,6 +2984,343 @@ Garrul:
     open_issues: 7
     last_committed: "2026‑12‑03"
     stars_dif: 9
+    stars_provider: github
+
+Bulla:
+    stars: 16
+    source: "https://github.com/angristan/bulla"
+    homepage: "https://github.com/angristan/bulla"
+    name: "Bulla"
+    demo: "https://stanislas.blog/2018/02/add-comments-to-your-blog-with-isso/#bulla-thread"
+    docker: "yes"
+    js_kB: 40
+    css_kB: 0
+    language: "PHP, TypeScript"
+    db: "SQLite, PostgreSQL"
+    moderation: "Approve, delete or mark as spam in the dashboard, by email or in Telegram"
+    mail_notification: "New comments for moderators and optional reply notifications for readers"
+    dependency: "Laravel, optional SMTP and Telegram bot"
+    webmention: "no"
+    rss: "Atom feeds for individual threads and recent comments across the site"
+    antispam: "Honeypot, rate limiting and blocked words"
+    bad_words_list: "yes"
+    use_cookies: "Session cookies and localStorage"
+    avatar: "Gravatar or GitHub, optionally proxied"
+    markdown_support: "yes"
+    nested_comments: "Configurable indentation depth, unlimited replies"
+    provided_hosting: "no"
+    collapse_comments: "no"
+    display_images: "yes"
+    sort: "oldest, newest, most votes"
+    hide_long_threads: "no"
+    anonymous_comments: "yes"
+    social_network_login: "GitHub"
+    import_from_wordpress: "yes"
+    import_from_disqus: "yes"
+    english_documentation: "yes"
+    edit: "Within a configurable time limit"
+    vote: "Upvotes and optional downvotes"
+    preview: "yes"
+    updated: "2026-12-08"
+    created: "2025‑12‑29"
+    rate_limit: "yes"
+    paging: "no"
+    static: "no"
+    description: "Imports comments from Isso, Disqus and WordPress. Moderators can reply
+        and manage comments directly in Telegram."
+    license: "MIT"
+    open_issues: 18
+    last_committed: "2026‑11‑29"
+    stars_dif: 0
+    stars_provider: github
+
+Diskus:
+    stars: 36
+    source: "https://github.com/fadhilbarkah/diskus"
+    homepage: "https://diskus.pages.dev/"
+    name: "Diskus"
+    demo: "https://diskus.pages.dev/demo/"
+    docker: "yes"
+    js_kB: 104
+    css_kB: 0
+    language: "TypeScript (Bun, Preact)"
+    db: "SQLite"
+    moderation: "Optional pre-moderation, pinning, spam and trash folders"
+    mail_notification: "New comments for site owners and replies for commenters via SMTP"
+    dependency: "Bun, optional OAuth and SMTP"
+    webmention: "no"
+    rss: "no"
+    antispam: "Honeypot and per-IP rate limits"
+    bad_words_list: "no"
+    use_cookies: "localStorage"
+    avatar: "DiceBear"
+    markdown_support: "yes"
+    nested_comments: "yes"
+    provided_hosting: "no"
+    collapse_comments: "no"
+    display_images: "yes"
+    sort: "oldest, newest"
+    hide_long_threads: "yes"
+    anonymous_comments: "Guest mode requires a name and email address"
+    social_network_login: "Google, GitHub"
+    import_from_wordpress: "no"
+    import_from_disqus: "yes"
+    english_documentation: "yes"
+    edit: "no"
+    vote: "Likes"
+    preview: "no"
+    updated: "2026-12-08"
+    created: "2026‑06‑05"
+    rate_limit: "yes"
+    paging: "yes"
+    static: "no"
+    description: "One dashboard for multiple sites. The widget uses Shadow DOM to
+        isolate its styles from the page."
+    license: "GPL-3.0"
+    open_issues: 0
+    last_committed: "2026‑12‑05"
+    stars_dif: 0
+    stars_provider: github
+
+Discuss:
+    stars: 21
+    source: "https://github.com/karthikeyankc/discuss"
+    homepage: "https://karthikeyankc.github.io/discuss/"
+    name: "Discuss"
+    demo: "https://karthikeyankc.github.io/discuss/unpopular-opinion.html#discuss-comments"
+    docker: "no"
+    js_kB: 22
+    css_kB: 89
+    language: "JavaScript (Node.js)"
+    db: "SQLite"
+    moderation: "Approve, reject, pin, edit or delete comments across multiple sites"
+    mail_notification: "New comments and replies via SMTP"
+    dependency: "Node.js 22 or later"
+    webmention: "no"
+    rss: "no"
+    antispam: "Honeypot and per-site lists of words that trigger manual review"
+    bad_words_list: "yes"
+    use_cookies: "Admin login only"
+    avatar: "Gravatar or initials"
+    markdown_support: "yes"
+    nested_comments: "Up to three levels"
+    provided_hosting: "no"
+    collapse_comments: "yes"
+    display_images: "no"
+    sort: "no"
+    hide_long_threads: "no"
+    anonymous_comments: "Name required, email optional"
+    social_network_login: "no"
+    import_from_wordpress: "no"
+    import_from_disqus: "no"
+    english_documentation: "yes"
+    edit: "Within 15 minutes, until the page is reloaded"
+    vote: "no"
+    preview: "no"
+    updated: "2026-12-08"
+    created: "2026‑04‑21"
+    rate_limit: "no"
+    paging: "no"
+    static: "no"
+    description: "Collapsible Markdown threads with optional CSS. A stable thread
+        key keeps comments together when a page moves. The widget uses the MIT license."
+    license: "AGPL-3.0"
+    open_issues: 2
+    last_committed: "2026‑12‑07"
+    stars_dif: 0
+    stars_provider: github
+
+Bandurria:
+    stars: 29
+    source: "https://github.com/valeriansaliou/bandurria"
+    homepage: "https://valeriansaliou.name/blog/bandurria-a-lightweight-comment-system-for-static-websites/"
+    name: "Bandurria"
+    demo: "https://valeriansaliou.name/blog/bandurria-a-lightweight-comment-system-for-static-websites/#comments"
+    docker: "yes"
+    js_kB: 11
+    css_kB: 0
+    language: "Rust, JavaScript"
+    db: "MySQL"
+    moderation: "Approve or reject each comment via a link in an email"
+    mail_notification: "Moderators receive new comments. Readers can subscribe to replies from the site owner."
+    dependency: "SMTP for moderation"
+    webmention: "no"
+    rss: "no"
+    antispam: "Browser proof of work based on Hashcash"
+    bad_words_list: "no"
+    use_cookies: "no"
+    avatar: "Optional Gravatar images cached on the server"
+    markdown_support: "no"
+    nested_comments: "yes"
+    provided_hosting: "no"
+    collapse_comments: "no"
+    display_images: "no"
+    sort: "no"
+    hide_long_threads: "no"
+    anonymous_comments: "No account needed, name and email required"
+    social_network_login: "no"
+    import_from_wordpress: "no"
+    import_from_disqus: "no"
+    english_documentation: "yes"
+    edit: "no"
+    vote: "no"
+    preview: "no"
+    updated: "2026-12-08"
+    created: "2025‑01‑22"
+    rate_limit: "no"
+    paging: "no"
+    static: "no"
+    description: "A single Rust binary with email moderation and proof-of-work spam
+        protection. The host site supplies the CSS."
+    license: "MPL-2.0"
+    open_issues: 0
+    last_committed: "2026‑08‑23"
+    stars_dif: 0
+    stars_provider: github
+
+OpenRemark:
+    stars: 50
+    source: "https://github.com/zeon-studio/open-remark"
+    homepage: "https://open-remark.zeon.studio/"
+    name: "OpenRemark"
+    demo: "https://open-remark.zeon.studio/demo.html"
+    docker: "no"
+    js_kB: 54
+    css_kB: 0
+    language: "TypeScript (Next.js)"
+    db: "PostgreSQL"
+    moderation: "Per-site teams can approve, reject or mark comments as spam and ban users"
+    mail_notification: "New comments, replies and likes via SMTP"
+    dependency: "Google OAuth for administrators and commenters"
+    webmention: "no"
+    rss: "no"
+    antispam: "Pre-moderation, user bans and per-IP rate limits"
+    bad_words_list: "no"
+    use_cookies: "localStorage and sessionStorage in the widget"
+    avatar: "Google profile or initials"
+    markdown_support: "no"
+    nested_comments: "yes"
+    provided_hosting: "yes"
+    collapse_comments: "no"
+    display_images: "no"
+    sort: "no"
+    hide_long_threads: "no"
+    anonymous_comments: "no"
+    social_network_login: "Google"
+    import_from_wordpress: "no"
+    import_from_disqus: "no"
+    english_documentation: "yes"
+    edit: "yes"
+    vote: "Likes"
+    preview: "no"
+    updated: "2026-12-08"
+    created: "2026‑05‑14"
+    rate_limit: "yes"
+    paging: "no"
+    static: "no"
+    description: "Threaded comments with Google sign-in, separate moderation teams
+        for each site and a hosted option. Currently in beta."
+    license: "MIT"
+    open_issues: 1
+    last_committed: "2026‑09‑02"
+    stars_dif: 0
+    stars_provider: github
+
+Momo:
+    stars: 23
+    source: "https://github.com/Motues/Momo-Backend"
+    homepage: "https://github.com/Motues/Momo-Backend"
+    name: "Momo"
+    demo: "https://blog.motues.top/blog/2026/2026-11-29/#comments"
+    docker: "yes"
+    js_kB: 230
+    css_kB: 0
+    language: "Go or Node.js, TypeScript, Svelte"
+    db: "SQLite or Cloudflare D1"
+    moderation: "Bulk review, IP and email blocklists"
+    mail_notification: "New comments and replies via SMTP, customizable templates"
+    dependency: "Go binary, Node.js or Cloudflare Workers with D1 and KV"
+    webmention: "no"
+    rss: "no"
+    antispam: "Proof of work, browser checks, honeypot, keyword and link filters"
+    bad_words_list: "yes"
+    use_cookies: "localStorage"
+    avatar: "Gravatar, Cravatar, QQ or a custom provider"
+    markdown_support: "yes"
+    nested_comments: "yes"
+    provided_hosting: "no"
+    collapse_comments: "yes"
+    display_images: "yes"
+    sort: "no"
+    hide_long_threads: "yes"
+    anonymous_comments: "No account needed, name and email required"
+    social_network_login: "no"
+    import_from_wordpress: "no"
+    import_from_disqus: "no"
+    english_documentation: "no"
+    edit: "no"
+    vote: "no"
+    preview: "yes"
+    updated: "2026-12-08"
+    created: "2025‑10‑25"
+    rate_limit: "yes"
+    paging: "yes"
+    static: "no"
+    description: "A multilingual Svelte widget with a choice of three server
+        implementations. The documentation is in Chinese."
+    license: "MIT"
+    open_issues: 0
+    last_committed: "2026‑11‑30"
+    stars_dif: 0
+    stars_provider: github
+
+CWD:
+    stars: 251
+    source: "https://github.com/anghunk/cwd"
+    homepage: "https://cwd.js.org/"
+    name: "CWD"
+    demo: "https://cwd.js.org/#comments"
+    docker: "no"
+    js_kB: 404
+    css_kB: 0
+    language: "TypeScript, JavaScript"
+    db: "Cloudflare D1 (SQLite)"
+    moderation: "Manual review, pinning, IP and email blocklists"
+    mail_notification: "New comments for the site owner and replies for commenters"
+    dependency: "Cloudflare account with Workers and D1"
+    webmention: "no"
+    rss: "no"
+    antispam: "Optional Cloudflare Turnstile, per-IP rate limits and blocklists"
+    bad_words_list: "no"
+    use_cookies: "localStorage"
+    avatar: "Gravatar or a custom avatar URL prefix"
+    markdown_support: "yes"
+    nested_comments: "yes"
+    provided_hosting: "no"
+    collapse_comments: "no"
+    display_images: "yes"
+    sort: "no"
+    hide_long_threads: "no"
+    anonymous_comments: "No account needed, name and email required"
+    social_network_login: "no"
+    import_from_wordpress: "no"
+    import_from_disqus: "no"
+    english_documentation: "no"
+    edit: "no"
+    vote: "Likes on comments and pages"
+    preview: "yes"
+    updated: "2026-12-08"
+    created: "2026‑01‑14"
+    rate_limit: "yes"
+    paging: "yes"
+    static: "no"
+    description: "Cloudflare Workers Discuss runs in your Cloudflare account.
+        It imports comments from Twikoo and Artalk. The documentation is in Chinese."
+    license: "Apache-2.0"
+    open_issues: 2
+    last_committed: "2026‑11‑05"
+    stars_dif: 0
+    stars_provider: github
 
 ###############
 ### REMOVED ###
@@ -3131,4 +3417,3 @@ Garrul:
     #last_committed: 2016‑12‑03
     #stars_dif: 0
     #license: undefined
-    stars_provider: github
