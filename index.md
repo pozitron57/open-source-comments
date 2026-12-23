@@ -4,7 +4,7 @@
 <!--osc:lead-->
 A side-by-side comparison of open-source, self-hosted commenting systems for
 static sites — so choosing one doesn’t mean opening every repository
-yourself. Stars, open issues and last-commit dates are refreshed daily.
+yourself. Stars, open issues, open pull requests and last-commit dates are refreshed daily.
 Missing a system, or a column you need? Leave a comment below or open an
 issue.
 

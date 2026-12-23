@@ -11,6 +11,7 @@ FIELDS = [
     'stars_github',
     'stars_gitlab',
     'open_issues',
+    'open_prs',
     'created',
     'license',
     'last_commit',
@@ -21,6 +22,7 @@ INTEGER_FIELDS = {
     'stars_github',
     'stars_gitlab',
     'open_issues',
+    'open_prs',
 }
 DATE_FIELDS = {'created', 'last_commit'}
 

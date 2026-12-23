@@ -8,13 +8,13 @@ window.oscLib = (function () {
 'use strict';
 const COLUMN_GROUPS = [
   { name: 'Identity', keys: ['name', 'description', 'language', 'db', 'license', 'static', 'dependency', 'docker', 'provided_hosting', 'english_documentation'] },
-  { name: 'Repository', keys: ['stars', 'stars_dif', 'open_issues', 'source', 'created', 'last_committed'] },
+  { name: 'Repository', keys: ['stars', 'stars_dif', 'open_issues', 'open_prs', 'source', 'created', 'last_committed'] },
   { name: 'Links & weight', keys: ['demo', 'js_kB', 'css_kB', 'rss', 'webmention'] },
   { name: 'Comment features', keys: ['markdown_support', 'nested_comments', 'collapse_comments', 'sort', 'paging', 'hide_long_threads', 'display_images', 'avatar', 'edit', 'vote'] },
   { name: 'Users & moderation', keys: ['social_network_login', 'anonymous_comments', 'moderation', 'antispam', 'bad_words_list', 'rate_limit', 'use_cookies', 'mail_notification', 'import_from_wordpress', 'import_from_disqus'] },
 ];
 
-const NUMERIC_KEYS = ['stars', 'stars_dif', 'open_issues', 'js_kB', 'css_kB'];
+const NUMERIC_KEYS = ['stars', 'stars_dif', 'open_issues', 'open_prs', 'js_kB', 'css_kB'];
 const DEFAULT_VISIBLE = ['stars', 'stars_dif', 'name', 'source', 'demo', 'language', 'db', 'description'];
 const NARROW_HIDDEN = ['description'];
 const SEARCH_ALWAYS = ['name', 'description', 'language', 'db'];
@@ -26,7 +26,8 @@ const SHORT_TITLES = {
   name: 'Name',
   source: 'Source',
   demo: 'Demo',
-  open_issues: 'Issues+PR',
+  open_issues: 'Issues',
+  open_prs: 'PRs',
   language: 'Language',
   db: 'Database',
   last_committed: 'Updated',

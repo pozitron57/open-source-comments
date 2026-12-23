@@ -595,7 +595,7 @@ input, textarea, select, button {
   white-space: nowrap;
   user-select: none;
 }
-/* Stars, 30 d, Issues+PR, js kB and css kB read as columns of figures. */
+/* Stars, 30 d, Issues, PRs, js kB and css kB read as columns of figures. */
 .table th.num, .table td.num { text-align: right; }
 .table th:hover { color: var(--color-accent); }
 .table th[aria-sort] { color: var(--color-accent); }
@@ -667,7 +667,7 @@ input, textarea, select, button {
 .col-stars_dif { min-width: 64px; max-width: 74px; }
 .col-source  { min-width: 96px;  max-width: 116px; }
 .col-demo    { min-width: 104px; max-width: 128px; }
-.col-open_issues { max-width: 92px; }
+.col-open_issues, .col-open_prs { max-width: 92px; }
 .col-language { min-width: 120px; max-width: 160px; }
 .col-db      { min-width: 150px; max-width: 210px; }
 .col-license { max-width: 140px; }

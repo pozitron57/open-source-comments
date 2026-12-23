@@ -123,6 +123,18 @@ class ReliabilityTests(unittest.TestCase):
         self.assertIn('Update warning on 2026-07-30', rows[0][0])
         self.assertIn('owner&#x27;s rename', rows[0][0])
 
+    def test_combined_counts_are_hidden_until_a_successful_split(self):
+        data = {
+            'legacy': {'open_issues': 10, 'update_warning': 'API unavailable'},
+            'split': {'open_issues': 6, 'open_prs': 4, 'update_warning': 'API unavailable'},
+            'no_prs': {'open_issues': 3, 'open_prs': 0},
+        }
+        rows, _, keys = validate_outputs.parse_data_js(yaml_2_js.generate_data_js(data))
+        self.assertEqual(
+            [(row[keys.index('open_issues')], row[keys.index('open_prs')]) for row in rows],
+            [('?', '?'), ('6', '4'), ('3', '0')],
+        )
+
     def test_daily_script_versions_are_idempotent_and_local(self):
         paths = ['data.js', 'star-history.js', 'js/osc-lib.js', 'js/osc.js']
         external = '<script src="https://example.org/js/osc.js"></script>'

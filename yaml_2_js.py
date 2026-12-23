@@ -20,6 +20,7 @@ fields = [
     'name',
     'source',
     'open_issues',
+    'open_prs',
     'demo',
     'js_kB',
     'css_kB',
@@ -102,7 +103,8 @@ fields_dic={
     'last_committed':        'Updated (y‑m‑d)',
     'created':               'Created (y‑m‑d)',
     'license':               'License',
-    'open_issues':           'Open issues + PR',
+    'open_issues':           'Open issues',
+    'open_prs':              'Open pull requests',
     'unmaintained':          'Unmaintained',
 }
 
@@ -207,6 +209,9 @@ def generate_data_js(data):
                 row.append(stars_urlify(item))
             elif field == 'source':
                 row.append(source_urlify(item[field]) if field in item else '?')
+            elif field == 'open_issues' and item.get('open_prs') is None:
+                # Older snapshots include pull requests in open_issues.
+                row.append('?')
             elif field == 'license':
                 row.append(license_html(item))
             elif field in item:

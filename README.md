@@ -34,15 +34,19 @@ Inspired by [staticsitegenerators.net](http://staticsitegenerators.net).
   updates `data.yaml` for the following:
     - displayed stars from the repository with the higher star count,
     - combined star growth over the last 30 days,
+    - separate open issue and pull request counts from the first repository
+      (merge requests on GitLab),
     - latest commit date,
     - creation date,
     - license.
 
 - Historical repository-derived data are stored in `apigh/history.json`. It keeps
   only value changes for the fields used by the page (`stars`, `stars_total`,
-  `stars_github`, `stars_gitlab`, `open_issues`, `created`, `license`,
-  `last_commit`) instead of storing raw API
-  responses for every repository every day.
+  `stars_github`, `stars_gitlab`, `open_issues`, `open_prs`, `created`,
+  `license`, `last_commit`) instead of storing raw API responses for every
+  repository every day. Before a project's first `open_prs` entry, its
+  `open_issues` count includes pull requests. The table shows a dash for each
+  count until the first successful update records them separately.
 
 - `yaml_2_js.py` converts `data.yaml` to `data.js` (it defines three variables
   — `osc_data`, `cols` and `col_keys`).
@@ -184,9 +188,7 @@ python3 -m unittest -v test_get_data.py test_reliability.py
 
 - Verify remaining gaps and help replace unavailable demos with working ones.
 
-- Where do I find a number of opened and closed issues? For example,
-  https://api.github.com/users/posativ/isso has `open_issues_count` and
-  `open_issues`, both equal to 131, whereas there are 110 issues and 21 PR.
+- Where can I find the number of closed issues?
 
 - ~~`apigh/<date>` folders store a lot of information which is never used.
   Need to extract only needed info from the files and remove the rest.~~

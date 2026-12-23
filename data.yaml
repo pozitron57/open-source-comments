@@ -45,7 +45,7 @@ isso:
     description: "Lightweight Python server with anonymous comments and configurable
         moderation."
     license: "MIT"
-    open_issues: 64
+    open_issues: 51
     last_committed: 2026‑12‑08
     docker: "yes"
     stars_dif: 1
@@ -53,6 +53,7 @@ isso:
 
 
     stars_provider: github
+    open_prs: 13
 commento:
     stars: 3769
     name: "Commento"
@@ -90,7 +91,7 @@ commento:
     description: "Lightweight commenting system"
     static: "no"
     license: "MIT"
-    open_issues: 3
+    open_issues: 0
     last_committed: 2021‑02‑28
     stars_dif: -3
 
@@ -105,6 +106,7 @@ commento:
     sort: "Votes, newest or oldest"
     vote: "Upvotes and downvotes for signed-in users"
     docker: "yes"
+    open_prs: 3
 schnak:
     stars: 1811
     source: "https://github.com/schn4ck/schnack"
@@ -147,12 +149,13 @@ schnak:
     static: "no"
     description: "Simple Disqus-like drop-in commenting system written in JavaScript"
     license: "NOASSERTION"
-    open_issues: 45
+    open_issues: 31
     last_committed: 2022‑06‑28
     stars_dif: -1
 
     stars_provider: github
     license_fallback: "[The Lil License v1](https://github.com/schn4ck/schnack/blob/e928c14d9b4b3d4e1d1fd9d2bdc3d1e671ae0e49/LICENSE)"
+    open_prs: 14
 juvia:
     stars: 1023
     name: "Juvia"
@@ -177,7 +180,7 @@ juvia:
     updated: "2026-12-23"
     created: '2011‑08‑11'
     english_documentation: "yes"
-    open_issues: 27
+    open_issues: 20
     last_committed: '2024‑01‑03'
     import_from_wordpress: "yes"
     mail_notification: "Site owners receive new comment notifications"
@@ -203,6 +206,7 @@ juvia:
     anonymous_comments: "yes"
     display_images: "Markdown images"
     homepage: "https://phusion.github.io/juvia/"
+    open_prs: 7
 site_point_nested_comments:
     stars: 15
     language: "Ruby"
@@ -251,6 +255,7 @@ site_point_nested_comments:
     anonymous_comments: "No account required, display name required"
     english_documentation: "[Tutorial](https://www.sitepoint.com/nested-comments-rails/)"
     provided_hosting: "no"
+    open_prs: 0
 remark:
     stars: 5665
     source: "https://github.com/umputun/remark42"
@@ -292,7 +297,7 @@ remark:
     description: "Privacy-focused comment server with multiple sites, threaded or
         flat views, and imports from Commento, Disqus and WordPress"
     license: "MIT"
-    open_issues: 2
+    open_issues: 0
     last_committed: 2026‑12‑23
     stars_dif: 11
 
@@ -300,6 +305,7 @@ remark:
     rate_limit: "yes"
     paging: "yes"
     display_images: "yes, including uploads"
+    open_prs: 2
 valine:
     name: "Valine"
     stars: 2217
@@ -341,7 +347,7 @@ valine:
     description: "Browser widget backed by LeanCloud. [LeanCloud has stopped accepting
         new apps and plans to shut down on January 12, 2027](https://docs.leancloud.cn/sdk/announcements/sunset-announcement)."
     license: "GPL-2.0"
-    open_issues: 35
+    open_issues: 34
     last_committed: 2024‑12‑15
     stars_dif: -4
 
@@ -349,6 +355,7 @@ valine:
     display_images: "yes"
     paging: "Configurable page size"
     rate_limit: "20 seconds between submissions in the browser"
+    open_prs: 1
 mouthful:
     stars: 777
     source: "https://github.com/vkuznecovas/mouthful"
@@ -392,12 +399,13 @@ mouthful:
     static: "no"
     description: "Go server with a Preact widget and imports from Isso and Disqus"
     license: "MIT"
-    open_issues: 32
+    open_issues: 11
     last_committed: 2025‑10‑08
     stars_dif: 0
 
     stars_provider: github
     display_images: "Markdown images"
+    open_prs: 21
 diskuto:
     stars: 39
     source: "https://github.com/rejectedsoftware/diskuto"
@@ -446,6 +454,7 @@ diskuto:
 
     stars_provider: github
     display_images: "Markdown images"
+    open_prs: 0
 coralproject_talk:
     stars: 2012
     source: "https://github.com/coralproject/talk"
@@ -491,13 +500,14 @@ coralproject_talk:
     description: "Comment platform by Vox Media with live updates and moderation tools
         for newsrooms"
     license: "NOASSERTION"
-    open_issues: 62
+    open_issues: 53
     last_committed: 2026‑12‑18
     stars_dif: 9
 
     stars_provider: github
     display_images: "External images and GIFs when enabled"
     license_fallback: "[Apache-2.0](https://github.com/coralproject/talk/blob/e2e3c2dd7f4fd0ba4e9fc03510fae81ff23e255c/LICENSE)"
+    open_prs: 9
 hashover2:
     stars: 417
     source: "https://github.com/jacobwb/hashover-next"
@@ -540,12 +550,13 @@ hashover2:
     static: "no"
     description: "Development version of HashOver, embedded with JavaScript or PHP"
     license: "AGPL-3.0"
-    open_issues: 104
+    open_issues: 85
     last_committed: 2022‑11‑19
     stars_dif: 0
 
     stars_provider: github
     display_images: "Remote images"
+    open_prs: 19
 hashover:
     stars: 265
     source: "https://github.com/jacobwb/hashover"
@@ -589,12 +600,13 @@ hashover:
         2.0"
     block_ip: "yes"
     license: "AGPL-3.0"
-    open_issues: 7
+    open_issues: 6
     last_committed: 2022‑03‑02
     stars_dif: 0
 
     stars_provider: github
     display_images: "Remote images via the img tag"
+    open_prs: 1
 talkatv:
     stars: 205
     source: "https://github.com/talkatv/talkatv"
@@ -643,6 +655,7 @@ talkatv:
 
     stars_provider: github
     display_images: "no"
+    open_prs: 0
 wildfire:
     stars: 175
     source: "https://github.com/cheng-kang/wildfire"
@@ -685,12 +698,13 @@ wildfire:
     description: "Real-time Vue widget with anonymous comments, mentions and in-app
         notifications"
     license: "GPL-3.0"
-    open_issues: 17
+    open_issues: 16
     last_committed: 2019‑01‑25
     stars_dif: 1
 
     stars_provider: github
     display_images: "Markdown images"
+    open_prs: 1
 e_comments:
     stars: 101
     source: "https://github.com/skx/e-comments"
@@ -739,6 +753,7 @@ e_comments:
 
     stars_provider: github
     display_images: "Markdown images"
+    open_prs: 0
 realtime_commenting:
     stars: 65
     source: "https://github.com/pusher-community/realtime-commenting"
@@ -787,6 +802,7 @@ realtime_commenting:
     license: undefined
     stars_provider: github
     display_images: "no"
+    open_prs: 0
 comments_app:
     stars: 63
     source: "https://github.com/dyu/comments"
@@ -838,6 +854,7 @@ comments_app:
     stars_dif: 0
 
     stars_provider: github
+    open_prs: 0
 master:
     stars: 51
     source: "https://github.com/mihai-vlc/master-comments-system"
@@ -886,6 +903,7 @@ master:
     license: "MIT"
 
     stars_provider: github
+    open_prs: 0
 jskomment:
     stars: 41
     source: "https://github.com/monperrus/jskomment"
@@ -935,6 +953,7 @@ jskomment:
 
     license: undefined
     stars_provider: github
+    open_prs: 0
 sidecar:
     stars: 40
     source: "https://github.com/phauer/comment-sidecar"
@@ -979,7 +998,7 @@ sidecar:
     description: "A single installation can serve multiple sites. Readers can reply
         without registering and subscribe to direct replies."
     license: "MIT"
-    open_issues: 5
+    open_issues: 2
     last_committed: 2026‑10‑27
     stars_dif: 0
 
@@ -1030,6 +1049,7 @@ sidecar:
     #stars_dif: '?'
 
     stars_provider: github
+    open_prs: 3
 staticman:
     stars: 2449
     source: "https://github.com/eduardoboucas/staticman"
@@ -1075,12 +1095,13 @@ staticman:
     description: "Accepts form submissions and commits them to GitHub or GitLab. The
         site generator renders comments on the next build."
     license: "MIT"
-    open_issues: 133
+    open_issues: 113
     last_committed: 2020‑07‑06
     stars_dif: 0
 
     stars_provider: github
     license_note: "[ISC in package.json](https://github.com/eduardoboucas/staticman/blob/5d7ed7708775e3d4864382cca88d2d73ff875864/package.json)"
+    open_prs: 20
 comment_with_reply_view:
     stars: 411
     #source: "https://github.com/Moosphan/CommentWithReplyView-master"
@@ -1130,6 +1151,7 @@ comment_with_reply_view:
     stars_dif: -1
 
     stars_provider: github
+    open_prs: 0
 talkyard:
     stars: 1817
     source: "https://github.com/debiki/talkyard"
@@ -1173,11 +1195,12 @@ talkyard:
     description: "Forum and Q&A platform with threaded comments that can be embedded
         in a blog."
     license: "AGPL-3.0"
-    open_issues: 123
+    open_issues: 3
     last_committed: 2026‑07‑10
     stars_dif: 4
 
     stars_provider: github
+    open_prs: 120
 discourse:
     stars: 48218
     source: "https://github.com/discourse/discourse"
@@ -1223,11 +1246,12 @@ discourse:
     description: "Embeds a forum topic under a web page. In the standard embed, readers
         open the forum to reply."
     license: "GPL-2.0"
-    open_issues: 358
+    open_issues: 0
     last_committed: 2026‑12‑23
     stars_dif: 110
 
     stars_provider: github
+    open_prs: 368
 webpage_webmentions:
     stars: 77
     source: "https://github.com/voxpelli/webpage-webmentions"
@@ -1271,11 +1295,12 @@ webpage_webmentions:
     description: "Receives Webmentions directly and embeds responses from other sites
         using JavaScript."
     license: "MIT"
-    open_issues: 93
+    open_issues: 55
     last_committed: 2023‑05‑11
     stars_dif: 0
 
     stars_provider: github
+    open_prs: 38
 chatter:
     stars: 8
     source: "https://github.com/joealcorn/chatter"
@@ -1324,6 +1349,7 @@ chatter:
     stars_dif: 0
 
     stars_provider: github
+    open_prs: 0
 node_comments:
     stars: 16
     source: "https://github.com/pvorb/node-comments"
@@ -1372,6 +1398,7 @@ node_comments:
     stars_dif: 0
 
     stars_provider: github
+    open_prs: 0
 platon:
     stars: 2
     source: "https://github.com/pvorb/platon"
@@ -1415,11 +1442,12 @@ platon:
     description: "Spring Boot comment service with a Vue.js widget, threaded replies
         and Markdown preview."
     license: "Apache-2.0"
-    open_issues: 3
+    open_issues: 2
     last_committed: 2018‑06‑10
     stars_dif: 0
 
     stars_provider: github
+    open_prs: 1
 ajax_comments:
     stars: 1
     source: "https://github.com/MaksimSergeev/AJAX-Comments-System"
@@ -1468,6 +1496,7 @@ ajax_comments:
 
     license: undefined
     stars_provider: github
+    open_prs: 0
 jekyll_static_comments:
     stars: 197
     source: "https://github.com/mpalmer/jekyll-static-comments"
@@ -1512,11 +1541,12 @@ jekyll_static_comments:
     description: "A Ruby plugin embeds approved comments in Jekyll pages at build
         time. The sample PHP form emails submissions to the site owner."
     license: "GPL-3.0"
-    open_issues: 8
+    open_issues: 2
     last_committed: 2014‑02‑11
     stars_dif: 0
 
     stars_provider: github
+    open_prs: 6
 rocket_firm:
     stars: 1
     source: "https://github.com/naffiq/yii2-rocket-comments"
@@ -1567,6 +1597,7 @@ rocket_firm:
     stars_dif: 0
 
     stars_provider: github
+    open_prs: 0
 react_comment_system:
     stars: 0
     source: "https://github.com/Bitveen/react-comment-system"
@@ -1616,6 +1647,7 @@ react_comment_system:
     license: undefined
     stars_provider: github
     license_fallback: "[ISC](https://github.com/Bitveen/react-comment-system/blob/b015f3044e4e8f0add4b14437994b72754730b88/package.json)"
+    open_prs: 0
 easy_page_comments:
     stars: 17
     source: "https://github.com/Pomax/EasyPageComments"
@@ -1666,6 +1698,7 @@ easy_page_comments:
     license: undefined
     stars_provider: github
     license_fallback: "[Public domain with MIT fallback](https://github.com/Pomax/EasyPageComments/blob/c436d8a7f5855426fe6406522c47edae97296ab6/README.md#license)"
+    open_prs: 0
 lambda_comments:
     stars: 620
     source: "https://github.com/jimpick/lambda-comments"
@@ -1709,11 +1742,12 @@ lambda_comments:
         new comments and can notify a Slack channel."
     static: "no"
     license: "ISC"
-    open_issues: 8
+    open_issues: 7
     last_committed: 2016‑07‑27
     stars_dif: 0
 
     stars_provider: github
+    open_prs: 1
 jekyll_aws_comments:
     stars: 17
     source: "https://github.com/ummels/jekyll-aws-comments"
@@ -1762,6 +1796,7 @@ jekyll_aws_comments:
     stars_dif: 0
 
     stars_provider: github
+    open_prs: 0
 commentics:
     stars: 59
     source: "https://github.com/sphsoftware/commentics"
@@ -1805,11 +1840,12 @@ commentics:
         and a multisite admin panel."
     static: "no"
     license: "GPL-3.0"
-    open_issues: 4
+    open_issues: 3
     last_committed: 2026‑05‑22
     stars_dif: 0
 
     stars_provider: github
+    open_prs: 1
 commentar:
     stars: 44
     source: "https://github.com/Commentar/Commentar"
@@ -1859,6 +1895,7 @@ commentar:
 
     stars_provider: github
     license_fallback: "[MIT](https://github.com/Commentar/Commentar/blob/afdc02bca694d7a8f6bae88495db494137fb1ece/composer.json)"
+    open_prs: 0
 komentify:
     stars: 75
     source: "https://github.com/komentify/meteor-comments-ui"
@@ -1904,11 +1941,12 @@ komentify:
         Semantic UI templates."
     static: "no"
     license: "MIT"
-    open_issues: 11
+    open_issues: 8
     last_committed: 2017‑06‑09
     stars_dif: 0
 
     stars_provider: github
+    open_prs: 3
 commentary:
     stars: 54
     source: "https://github.com/sdqali/commentary"
@@ -1957,6 +1995,7 @@ commentary:
     stars_dif: 0
 
     stars_provider: github
+    open_prs: 0
 gotell:
     stars: 277
     source: "https://github.com/netlify/gotell"
@@ -2000,11 +2039,12 @@ gotell:
         JSON threads and comment counts for your own frontend."
     static: "no"
     license: "MIT"
-    open_issues: 8
+    open_issues: 4
     last_committed: 2019‑09‑11
     stars_dif: 0
 
     stars_provider: github
+    open_prs: 4
 jamstack_comments_engine:
     stars: 159
     source: "https://github.com/philhawksworth/jamstack-comments-engine"
@@ -2048,12 +2088,13 @@ jamstack_comments_engine:
         in Slack."
     static: "yes"
     license: "undefined"
-    open_issues: 21
+    open_issues: 2
     last_committed: 2020‑07‑09
     stars_dif: -1
 
     stars_provider: github
     license_fallback: "[MIT](https://github.com/philhawksworth/jamstack-comments-engine/blob/5dd47c94011c5311bf99c21dcdbe6ced17d5a50f/package.json)"
+    open_prs: 19
 stapsher:
     stars: 10
     source: "https://github.com/MunifTanjim/stapsher"
@@ -2102,6 +2143,7 @@ stapsher:
     stars_dif: 0
 
     stars_provider: github
+    open_prs: 0
 pelican_static:
     stars: ""
     source: "https://github.com/getpelican/pelican-plugins/tree/master/static_comments"
@@ -2194,12 +2236,13 @@ comment_it:
         Pages renders them with the site."
     static: "yes"
     license: "AGPL-3.0"
-    open_issues: 5
+    open_issues: 4
     last_committed: 2019‑06‑10
     stars_dif: 0
 
     stars_provider: github
     demo: "[Example](https://github.com/jillro/commentit/blob/3730d3674d08e6bbd81099ee73893cf719abef93/views/getting_started.jade)"
+    open_prs: 1
 yoyo:
     stars: 206
     source: "https://github.com/metrue/YoYo"
@@ -2243,7 +2286,7 @@ yoyo:
         from DynamoDB."
     static: "no"
     license: "undefined"
-    open_issues: 31
+    open_issues: 8
     last_committed: 2020‑04‑10
     stars_dif: 0
 
@@ -2252,6 +2295,7 @@ yoyo:
       - "[MIT in README](https://github.com/metrue/YoYo/blob/bfba31e205e3903f2f0a1345ddadc5826a87e708/README.md#license)"
       - "[ISC in client package.json](https://github.com/metrue/YoYo/blob/bfba31e205e3903f2f0a1345ddadc5826a87e708/client/package.json)"
       - "[ISC in API package.json](https://github.com/metrue/YoYo/blob/bfba31e205e3903f2f0a1345ddadc5826a87e708/api/package.json)"
+    open_prs: 23
 react_quietwater:
     stars: 6
     source: "https://github.com/NE-SmallTown/React-QuietWater"
@@ -2300,6 +2344,7 @@ react_quietwater:
     stars_dif: 0
 
     stars_provider: github
+    open_prs: 0
 some_comments:
     stars: 42
     source: "https://github.com/fiddur/some-comments"
@@ -2343,11 +2388,12 @@ some_comments:
         Markdown preview and email subscriptions."
     static: "no"
     license: "AGPL-3.0"
-    open_issues: 32
+    open_issues: 6
     last_committed: 2018‑06‑15
     stars_dif: 0
 
     stars_provider: github
+    open_prs: 26
 jekyll_blog_comments:
     stars: 20
     source: "https://github.com/Azure-Functions/jekyll-blog-comments"
@@ -2398,6 +2444,7 @@ jekyll_blog_comments:
     stars_dif: 0
 
     stars_provider: github
+    open_prs: 0
 jekyll_webmention_io:
     stars: 148
     source: "https://github.com/aarongustafson/jekyll-webmention_io"
@@ -2446,6 +2493,7 @@ jekyll_webmention_io:
     js_kB: 0
     css_kB: 0
     updated: "2026-12-23"
+    open_prs: 0
 just_comments:
     stars: 19
     source: "https://github.com/JustComments/jc-server"
@@ -2489,11 +2537,12 @@ just_comments:
         supports Markdown and guest posting."
     static: "no"
     license: "MIT"
-    open_issues: 5
+    open_issues: 0
     last_committed: 2019‑07‑26
     stars_dif: 0
 
     stars_provider: github
+    open_prs: 5
 comments_vivalaakam:
     stars: 0
     source: "https://github.com/vivalaakam/comments"
@@ -2543,6 +2592,7 @@ comments_vivalaakam:
 
     stars_provider: github
     license_fallback: "[MIT](https://github.com/vivalaakam/comments/blob/2fb714060fa770507bded29e731f70692be81919/bower.json)"
+    open_prs: 0
 glosa:
     stars: 82
     source: "https://github.com/glosa/glosa-server"
@@ -2593,6 +2643,7 @@ glosa:
     stars_dif: 0
 
     stars_provider: github
+    open_prs: 0
 kucos:
     stars: 48
     source: "https://github.com/kucosjs/kucos"
@@ -2641,6 +2692,7 @@ kucos:
     stars_dif: 0
 
     stars_provider: github
+    open_prs: 0
 Aloud:
     stars: 7
     source: "https://github.com/patarapolw/aloud"
@@ -2684,7 +2736,7 @@ Aloud:
     description: "Embeds a Vue comment form in an iframe. Supports Markdown, emoji
         and image uploads."
     license: "MIT"
-    open_issues: 53
+    open_issues: 0
     last_committed: 2020‑06‑24
     stars_dif: 0
 
@@ -2692,6 +2744,7 @@ Aloud:
     license_note:
       - "[ISC in package.json](https://github.com/patarapolw/aloud/blob/af8740e4dbd575e89ececf45e50ed18016337430/package.json)"
       - "[ISC in server package.json](https://github.com/patarapolw/aloud/blob/af8740e4dbd575e89ececf45e50ed18016337430/packages/server/package.json)"
+    open_prs: 53
 Waline:
     stars: 3175
     source: "https://github.com/walinejs/waline"
@@ -2736,7 +2789,7 @@ Waline:
     description: "Vue widget with Markdown, emoji, image uploads and optional social
         login. Supports multiple storage backends."
     license: "GPL-2.0"
-    open_issues: 55
+    open_issues: 25
     last_committed: 2026‑12‑23
     stars_dif: 17
 
@@ -2744,6 +2797,7 @@ Waline:
     license_note:
       - "[MIT in client package.json](https://github.com/walinejs/waline/blob/1be137b63fea53127c58cd28735d9710ffc46ad3/packages/client/package.json)"
       - "[MIT in server package.json](https://github.com/walinejs/waline/blob/1be137b63fea53127c58cd28735d9710ffc46ad3/packages/server/package.json)"
+    open_prs: 30
 Commentator:
     stars: 31
     source: "https://github.com/mcorbin/commentator"
@@ -2792,6 +2846,7 @@ Commentator:
     stars_dif: 0
 
     stars_provider: github
+    open_prs: 0
 SupaComments:
     stars: 139
     source: "https://github.com/mcnaveen/SupaComments"
@@ -2835,11 +2890,12 @@ SupaComments:
     description: "A Svelte widget reads and writes plain-text comments directly in
         Supabase. Comments can load on demand."
     license: "Apache-2.0"
-    open_issues: 13
+    open_issues: 3
     last_committed: 2024‑03‑02
     stars_dif: -2
 
     stars_provider: github
+    open_prs: 10
 Cusdis:
     stars: 2771
     source: "https://github.com/djyde/cusdis"
@@ -2883,11 +2939,12 @@ Cusdis:
     description: "A lightweight iframe widget with threaded replies, dark mode and
         webhooks. The maintainer has deprecated the project."
     license: "GPL-3.0"
-    open_issues: 126
+    open_issues: 99
     last_committed: 2026‑07‑17
     stars_dif: -2
 
     stars_provider: github
+    open_prs: 27
 Twikoo:
     stars: 2319
     source: "https://github.com/twikoojs/twikoo"
@@ -2937,6 +2994,7 @@ Twikoo:
     stars_dif: -3
 
     stars_provider: github
+    open_prs: 0
 Artalk:
     stars: 2388
     source: "https://github.com/ArtalkJS/Artalk"
@@ -2981,12 +3039,13 @@ Artalk:
     description: "A Go server with a JavaScript widget and multi-site dashboard. Imports
         comments from WordPress, Disqus, Waline, Twikoo and other systems."
     license: "MIT"
-    open_issues: 85
+    open_issues: 76
     last_committed: 2026‑12‑21
     stars_dif: 20
 
     stars_provider: github
     license_note: "[LGPL-3.0-only for the auth plugin](https://github.com/ArtalkJS/Artalk/blob/462bdfe0a31a30216c5d26651c6406a8b2ca8d76/ui/plugin-auth/package.json)"
+    open_prs: 9
 Meh:
     stars: 63
     source: "https://github.com/splitbrain/meh"
@@ -3035,6 +3094,7 @@ Meh:
     stars_dif: 0
 
     stars_provider: github
+    open_prs: 0
 Comentario:
     stars: 110
     source: "https://gitlab.com/comentario/comentario"
@@ -3085,6 +3145,7 @@ Comentario:
     stars_dif: 0
 
     stars_provider: gitlab
+    open_prs: 0
 Garrul:
     stars: 68
     source: "https://github.com/KingPin/Garrul"
@@ -3134,11 +3195,12 @@ Garrul:
         to manage. Imports comments from Disqus, Remark42, Comentario, Isso and Cusdis.
         [Why the author built Garrul](https://sumguy.com/why-i-built-garrul/)."
     license: "Apache-2.0"
-    open_issues: 7
+    open_issues: 4
     last_committed: "2026‑12‑18"
     stars_dif: 7
     stars_provider: github
 
+    open_prs: 3
 Bulla:
     stars: 17
     source: "https://github.com/angristan/bulla"
@@ -3184,11 +3246,12 @@ Bulla:
     description: "Imports comments from Isso, Disqus and WordPress. Moderators can
         reply and manage comments directly in Telegram."
     license: "MIT"
-    open_issues: 18
+    open_issues: 1
     last_committed: "2026‑11‑29"
     stars_dif: 1
     stars_provider: github
 
+    open_prs: 17
 Diskus:
     stars: 37
     source: "https://github.com/fadhilbarkah/diskus"
@@ -3238,6 +3301,7 @@ Diskus:
     stars_dif: 1
     stars_provider: github
 
+    open_prs: 0
 Discuss:
     stars: 22
     source: "https://github.com/karthikeyankc/discuss"
@@ -3288,6 +3352,7 @@ Discuss:
     stars_provider: github
 
     license_note: "[MIT for the widget](https://github.com/karthikeyankc/discuss/blob/9d869cc66042c34558f4bc2abeb8cdeb4fd3e3df/LICENSE-MIT)"
+    open_prs: 0
 Bandurria:
     stars: 30
     source: "https://github.com/valeriansaliou/bandurria"
@@ -3337,6 +3402,7 @@ Bandurria:
     stars_dif: 1
     stars_provider: github
 
+    open_prs: 0
 OpenRemark:
     stars: 51
     source: "https://github.com/zeon-studio/open-remark"
@@ -3381,11 +3447,12 @@ OpenRemark:
     description: "Threaded comments with Google sign-in, separate moderation teams
         for each site and a hosted option. Currently in beta."
     license: "MIT"
-    open_issues: 4
+    open_issues: 3
     last_committed: "2026‑09‑02"
     stars_dif: 1
     stars_provider: github
 
+    open_prs: 1
 Momo:
     stars: 23
     source: "https://github.com/Motues/Momo-Backend"
@@ -3434,6 +3501,7 @@ Momo:
     stars_dif: 0
     stars_provider: github
 
+    open_prs: 0
 CWD:
     stars: 249
     source: "https://github.com/anghunk/cwd"
@@ -3477,7 +3545,7 @@ CWD:
     description: "Cloudflare Workers Discuss runs in your Cloudflare account. It imports
         comments from Twikoo and Artalk. The documentation is in Chinese."
     license: "Apache-2.0"
-    open_issues: 2
+    open_issues: 0
     last_committed: "2026‑11‑05"
     stars_dif: -2
     stars_provider: github
@@ -3577,3 +3645,4 @@ CWD:
     #last_committed: 2016‑12‑03
     #stars_dif: 0
     #license: undefined
+    open_prs: 2
