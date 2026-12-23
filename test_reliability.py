@@ -104,6 +104,18 @@ class ReliabilityTests(unittest.TestCase):
         self.assertIn('Update warning on 2026-07-30', rows[0][0])
         self.assertIn('owner&#x27;s rename', rows[0][0])
 
+    def test_combined_counts_are_hidden_until_a_successful_split(self):
+        data = {
+            'legacy': {'open_issues': 10, 'update_warning': 'API unavailable'},
+            'split': {'open_issues': 6, 'open_prs': 4, 'update_warning': 'API unavailable'},
+            'no_prs': {'open_issues': 3, 'open_prs': 0},
+        }
+        rows, _, keys = validate_outputs.parse_data_js(yaml_2_js.generate_data_js(data))
+        self.assertEqual(
+            [(row[keys.index('open_issues')], row[keys.index('open_prs')]) for row in rows],
+            [('?', '?'), ('6', '4'), ('3', '0')],
+        )
+
     def test_markdown_renderer_refuses_missing_sections(self):
         with self.assertRaisesRegex(RuntimeError, 'must start with a section marker'):
             md_to_html.render_index('# Title\n', '<html></html>')

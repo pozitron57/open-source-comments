@@ -221,6 +221,7 @@ class GetDataTests(unittest.TestCase):
                 'source': failed_source['url'],
                 'stars': 42,
                 'stars_dif': 1,
+                'open_issues': 10,
             },
             'working': {
                 'source': working_source['url'],
@@ -258,17 +259,17 @@ class GetDataTests(unittest.TestCase):
 
         self.assertEqual(result, 0)
         self.assertEqual(data['example']['stars'], 42)
+        self.assertEqual(data['example']['open_issues'], 10)
+        self.assertNotIn('open_prs', data['example'])
         self.assertIn('API unavailable', data['example']['update_warning'])
         self.assertIn('update_warning_at', data['example'])
-        self.assertEqual(data['working']['stars'], 20)
         self.assertNotIn('update_warning', data['working'])
         send_alert.assert_called_once()
         atomic_write.assert_called_once()
         self.assertEqual(history['dates'], [str(get_data.date.today())])
-        self.assertEqual(
-            history['projects']['working']['stars'][-1][1],
-            20,
-        )
+        for field in ('stars', 'open_issues', 'open_prs'):
+            self.assertEqual(data['working'][field], working_stats[field])
+            self.assertEqual(history['projects']['working'][field][-1][1], working_stats[field])
 
     def test_repository_identity_change_is_flagged_and_frozen(self):
         history = empty_history()
@@ -359,6 +360,17 @@ class GetDataTests(unittest.TestCase):
                     get_data.github_open_pull_request_count(api_url, None),
                     expected,
                 )
+
+    def test_github_rejects_incomplete_pull_request_pagination(self):
+        api_url = 'https://api.github.com/repos/example/repository'
+        for link in (
+            f'<{api_url}/pulls?page=2>; rel="next"',
+            f'<{api_url}/pulls?page=0>; rel="last"',
+        ):
+            response = ([{'number': 7}], {'Link': link}, api_url + '/pulls')
+            with self.subTest(link=link), patch('get_data.fetch_json', return_value=response):
+                with self.assertRaisesRegex(RuntimeError, 'Link header'):
+                    get_data.github_open_pull_request_count(api_url, None)
 
     def test_more_pull_requests_than_combined_count_is_rejected(self):
         source = {

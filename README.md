@@ -18,6 +18,8 @@ Inspired by [staticsitegenerators.net](http://staticsitegenerators.net).
   updates `data.yaml` for the following:
     - displayed stars from the repository with the higher star count,
     - combined star growth over the last 30 days,
+    - separate open issue and pull request counts from the first repository
+      (merge requests on GitLab),
     - latest commit date,
     - creation date,
     - license.
@@ -25,8 +27,10 @@ Inspired by [staticsitegenerators.net](http://staticsitegenerators.net).
 - Historical repository-derived data are stored in `apigh/history.json`. It keeps
   only value changes for the fields used by the page (`stars`, `stars_total`,
   `stars_github`, `stars_gitlab`, `open_issues`, `open_prs`, `created`,
-  `license`, `last_commit`) instead of storing raw API
-  responses for every repository every day.
+  `license`, `last_commit`) instead of storing raw API responses for every
+  repository every day. Before a project's first `open_prs` entry, its
+  `open_issues` count includes pull requests. The table shows a dash for each
+  count until the first successful update records them separately.
 
 - `yaml_2_js.py` converts `data.yaml` to `data.js` (it defines three variables
   — `osc_data`, `cols` and `col_keys`).

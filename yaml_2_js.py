@@ -198,6 +198,9 @@ def generate_data_js(data):
                 row.append(stars_urlify(item))
             elif field == 'source':
                 row.append(source_urlify(item[field]) if field in item else '?')
+            elif field == 'open_issues' and item.get('open_prs') is None:
+                # Older snapshots include pull requests in open_issues.
+                row.append('?')
             elif field in item:
                 row.append(urlify(item[field]))
             else:

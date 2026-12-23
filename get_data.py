@@ -371,14 +371,17 @@ def github_open_pull_request_count(api_url, token, on_anomaly=None):
     )
     if not isinstance(data, list):
         raise RuntimeError('API response for {} is not a list of pull requests'.format(url))
-    for link in (headers.get('Link') or '').split(','):
+    links = headers.get('Link')
+    if links is None:
+        return len(data)
+    for link in links.split(','):
         if 'rel="last"' in link:
             last_url = link.split(';')[0].strip(' <>')
             page = parse_qs(urlparse(last_url).query).get('page', [''])[0]
-            if not page.isdigit():
-                raise RuntimeError('API response for {} has invalid Link header: {!r}'.format(url, link))
-            return int(page)
-    return len(data)
+            if page.isdigit() and int(page) > 1:
+                return int(page)
+            break
+    raise RuntimeError('API response for {} has invalid Link header: {!r}'.format(url, links))
 
 
 def fetch_github_repo(source, token, item, on_anomaly=None):
