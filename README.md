@@ -7,6 +7,22 @@ Inspired by [staticsitegenerators.net](http://staticsitegenerators.net).
 ## Workflow
 
 - The data are stored in `data.yaml`. This file is edited manually.
+  Leave unverified fields blank or use `?`. Reserve `no` for features the
+  project does not implement. For frontend-only examples, leave fields
+  that require a backend blank.
+
+- Set `static` to `yes` when a site build renders comments into the page
+  HTML. A widget that fetches comments in the browser, even from a static
+  JSON file, gets `no`.
+
+- For `js_kB` and `css_kB`, use the main widget files as
+  distributed or served by the demo, in decimal kB before HTTP compression.
+  Exclude separate third-party libraries, site-wide assets and optional
+  modules. Use zero for CSS bundled in JavaScript or when no separate
+  stylesheet is needed. Leave a size blank when it depends on a custom build.
+
+- The demo column also accepts links to examples. Label source examples,
+  screenshots and tutorials so readers can distinguish them from live demos.
 
 - When a repository is no longer publicly accessible, move its last known
   record to [`unavailable.yaml`](unavailable.yaml). Record the last successful
@@ -30,6 +46,11 @@ Inspired by [staticsitegenerators.net](http://staticsitegenerators.net).
 
 - `yaml_2_js.py` converts `data.yaml` to `data.js` (it defines three variables
   — `osc_data`, `cols` and `col_keys`).
+  If the repository API cannot identify a license, the table can show a
+  `license_fallback` link or list of links to the project's license declarations.
+  This keeps the API value in the history. A recognized license from the API
+  takes precedence. Use `license_note` for additional declarations such as
+  a separate license for an embedded widget.
 
 - `history_2_js.py` reduces `apigh/history.json` to `star-history.js`, the star
   series the interactive chart reads: only the `stars` field, without the
@@ -161,8 +182,7 @@ python3 -m unittest -v test_get_data.py test_reliability.py
 
 ## TODO
 
-- Check and add the information to make the table useful.
-  I would appreciate adding a missing demo.
+- Verify remaining gaps and help replace unavailable demos with working ones.
 
 - Where do I find a number of opened and closed issues? For example,
   https://api.github.com/users/posativ/isso has `open_issues_count` and

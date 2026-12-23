@@ -41,6 +41,25 @@ import yaml_2_js
 
 
 class ReliabilityTests(unittest.TestCase):
+    def test_license_fallback_preserves_api_metadata(self):
+        link = '[MIT](https://example.org/package.json)'
+        anchor = '<a href="https://example.org/package.json">MIT</a>'
+        data = {
+            'unidentified': {'license': 'NOASSERTION', 'license_fallback': link},
+            'unknown': {'license': 'undefined', 'license_fallback': link},
+            'missing': {'license_fallback': link},
+            'identified': {'license': 'ISC', 'license_fallback': link},
+            'widget': {'license': 'ISC', 'license_note': link},
+            'conflict': {'license': 'undefined', 'license_fallback': ['ISC', link]},
+            'no_evidence': {'license': 'undefined'},
+        }
+        rows, _, keys = validate_outputs.parse_data_js(yaml_2_js.generate_data_js(data))
+        licenses = [row[keys.index('license')] for row in rows]
+        self.assertEqual(licenses, [
+            anchor, anchor, anchor, 'ISC', 'ISC, ' + anchor, 'ISC, ' + anchor, '?',
+        ])
+        self.assertEqual(data['unidentified']['license'], 'NOASSERTION')
+
     def test_history_rejects_unsorted_events(self):
         history = history_store.empty_history()
         history['dates'] = ['2026-07-29', '2026-07-30']

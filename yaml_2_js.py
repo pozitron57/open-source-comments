@@ -66,8 +66,8 @@ fields_dic={
     'name':                  'Name',
     'source':                'Source code',
     'demo':                  'Demo & examples',
-    'js_kB':                 'js, kB',
-    'css_kB':                'css, kB',
+    'js_kB':                 'Main widget JavaScript in decimal kB before HTTP compression',
+    'css_kB':                'Separate widget CSS in decimal kB before HTTP compression. Bundled styles count as 0.',
     'language':              'Language',
     'db':                    'Database',
     'mail_notification':     'Mail notification',
@@ -96,7 +96,7 @@ fields_dic={
     'english_documentation': 'English documentation',
     'rss':                   'RSS',
     'display_images':        'Display images',
-    'static':                'Static',
+    'static':                'Comments are included in the HTML at build time',
     'description':           'Description',
     'updated':               'Updated (y‑m‑d)',
     'last_committed':        'Updated (y‑m‑d)',
@@ -182,6 +182,17 @@ def urlify(x):
     return ', '.join(rendered)
 
 
+def license_html(item):
+    value = item.get('license', '?')
+    if value in (None, '', '?', 'undefined', 'NOASSERTION'):
+        value = item.get('license_fallback') or '?'
+    result = urlify(value)
+    if item.get('license_note'):
+        note = urlify(item['license_note'])
+        return note if result == '?' else result + ', ' + note
+    return result
+
+
 def generate_data_js(data):
     if not isinstance(data, dict):
         raise RuntimeError('data.yaml root must be a mapping')
@@ -196,6 +207,8 @@ def generate_data_js(data):
                 row.append(stars_urlify(item))
             elif field == 'source':
                 row.append(source_urlify(item[field]) if field in item else '?')
+            elif field == 'license':
+                row.append(license_html(item))
             elif field in item:
                 row.append(urlify(item[field]))
             else:
