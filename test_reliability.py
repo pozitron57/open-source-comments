@@ -41,6 +41,25 @@ import yaml_2_js
 
 
 class ReliabilityTests(unittest.TestCase):
+    def test_license_fallback_preserves_api_metadata(self):
+        link = '[MIT](https://example.org/package.json)'
+        anchor = '<a href="https://example.org/package.json">MIT</a>'
+        data = {
+            'unidentified': {'license': 'NOASSERTION', 'license_fallback': link},
+            'unknown': {'license': 'undefined', 'license_fallback': link},
+            'missing': {'license_fallback': link},
+            'identified': {'license': 'ISC', 'license_fallback': link},
+            'widget': {'license': 'ISC', 'license_note': link},
+            'conflict': {'license': 'undefined', 'license_fallback': ['ISC', link]},
+            'no_evidence': {'license': 'undefined'},
+        }
+        rows, _, keys = validate_outputs.parse_data_js(yaml_2_js.generate_data_js(data))
+        licenses = [row[keys.index('license')] for row in rows]
+        self.assertEqual(licenses, [
+            anchor, anchor, anchor, 'ISC', 'ISC, ' + anchor, 'ISC, ' + anchor, '?',
+        ])
+        self.assertEqual(data['unidentified']['license'], 'NOASSERTION')
+
     def test_history_rejects_unsorted_events(self):
         history = history_store.empty_history()
         history['dates'] = ['2026-07-29', '2026-07-30']
@@ -115,6 +134,18 @@ class ReliabilityTests(unittest.TestCase):
             [(row[keys.index('open_issues')], row[keys.index('open_prs')]) for row in rows],
             [('?', '?'), ('6', '4'), ('3', '0')],
         )
+
+    def test_daily_script_versions_are_idempotent_and_local(self):
+        paths = ['data.js', 'star-history.js', 'js/osc-lib.js', 'js/osc.js']
+        external = '<script src="https://example.org/js/osc.js"></script>'
+        html = ''.join('<script src="{}"></script>'.format(path) for path in paths) + external
+        first = md_to_html.version_scripts(html, '2026-12-22')
+        second = md_to_html.version_scripts(first, '2026-12-23')
+        self.assertEqual(second, md_to_html.version_scripts(second, '2026-12-23'))
+        self.assertNotIn('2026-12-22', second)
+        self.assertIn(external, second)
+        for path in paths:
+            self.assertIn('src="{}?v=2026-12-23"'.format(path), second)
 
     def test_markdown_renderer_refuses_missing_sections(self):
         with self.assertRaisesRegex(RuntimeError, 'must start with a section marker'):

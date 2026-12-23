@@ -88,7 +88,8 @@ const fmtInt = (n) => (isFinite(n) && n >= 0 ? String(n).replace(/\B(?=(\d{3})+(
 
 function fmtDelta(raw) {
   const n = parseInt(raw, 10);
-  if (!isFinite(n) || n === 0) return { text: '0', tone: 'flat' };
+  if (!isFinite(n)) return { text: '—', tone: 'flat' };
+  if (n === 0) return { text: '0', tone: 'flat' };
   return { text: (n > 0 ? '+' : '−') + Math.abs(n), tone: n > 0 ? 'up' : 'down' };
 }
 

@@ -321,7 +321,7 @@ function buildColumns() {
         onchange: function () { toggleColumn(key); },
       });
       columnInputs[key] = input;
-      box.appendChild(el('label', { class: 'columns__option' }, [
+      box.appendChild(el('label', { class: 'columns__option', title: colTitle[key] }, [
         input,
         el('span', { text: lib.shortTitle(key, colTitle[key]) }),
       ]));
@@ -451,7 +451,7 @@ function renderRecord() {
     stat('Stars', lib.fmtInt(row.starsNum)),
     stat('Last 30 days', delta.text, null, delta.tone === 'up' ? 'color:var(--color-positive)' : null),
     stat('Last commit', row.fields.last_committed || EM_DASH, true),
-    stat('License', lib.isEmptyValue(row.fields.license) ? EM_DASH : row.fields.license, true),
+    stat('License', renderParts(row.parts.license, row.fields.license), true),
   ]));
 
   clear(recordBody);
@@ -488,8 +488,7 @@ function stat(label, value, small, style) {
     el('span', {
       class: 'record__stat-value' + (small ? ' record__stat-value--sm' : ''),
       style: style,
-      text: value,
-    }),
+    }, value),
     el('span', { class: 'record__stat-label', text: label }),
   ]);
 }

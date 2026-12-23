@@ -100,6 +100,15 @@ def render_prose(markdown_text):
     return ''.join(rendered)
 
 
+def version_scripts(html_text, stamp):
+    # Keep the table, chart and UI on the same daily snapshot in browser caches.
+    return re.sub(
+        r'(<script src="(?:data|star-history|js/osc-lib|js/osc)\.js)(?:\?v=[\d-]+)?"',
+        lambda match: '{}?v={}"'.format(match.group(1), stamp),
+        html_text,
+    )
+
+
 def render_index(markdown_text, html_text, snapshot_date=None, systems=None, attributes=None):
     sections = split_sections(markdown_text)
 
@@ -140,6 +149,7 @@ def render_index(markdown_text, html_text, snapshot_date=None, systems=None, att
     )
 
     stamp = str(snapshot_date or date.today())
+    html_text = version_scripts(html_text, stamp)
     html_text = fill_slot(html_text, 'updated', stamp)
     html_text = replace_once(
         html_text,
