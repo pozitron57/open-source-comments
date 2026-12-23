@@ -396,7 +396,7 @@ def fetch_github_repo(source, token, item, on_anomaly=None):
         source['api_url'],
     )
     stars = require_nonnegative_int(api_data, 'stargazers_count', source['api_url'])
-    open_issues = require_nonnegative_int(api_data, 'open_issues_count', source['api_url'])
+    combined_count = require_nonnegative_int(api_data, 'open_issues_count', source['api_url'])
     canonical_url = require_url(api_data['html_url'], 'html_url', source['api_url'])
     canonical_api_url = github_repo_api_url(canonical_url)
     if not canonical_api_url:
@@ -424,23 +424,25 @@ def fetch_github_repo(source, token, item, on_anomaly=None):
         raise RuntimeError('GitHub returned an invalid default branch for {}'.format(api_url))
     last_commit = github_commit_date(api_url, default_branch, token, on_anomaly=on_anomaly)
 
-    # open_issues_count counts pull requests too.
-    open_prs = github_open_pull_request_count(api_url, token, on_anomaly=on_anomaly)
-    if open_prs > open_issues:
+    # Disabled trackers can still contribute old issues to the combined count.
+    open_prs = 0
+    if combined_count:
+        open_prs = github_open_pull_request_count(api_url, token, on_anomaly=on_anomaly)
+    if open_prs > combined_count:
         raise RuntimeError(
             'GitHub reported {} open pull requests but only {} open issues and pull requests for {}'.format(
                 open_prs,
-                open_issues,
+                combined_count,
                 api_url,
             )
         )
-    open_issues -= open_prs
 
     return {
         'provider': 'github',
         'stars': stars,
         'created': api_date(api_data.get('created_at')),
-        'open_issues': open_issues,
+        'open_issues': combined_count - open_prs,
+        'issues_disabled': api_data.get('has_issues') is False,
         'open_prs': open_prs,
         'license': github_license(api_data, item),
         'last_commit': last_commit,
@@ -786,6 +788,10 @@ def main():
         item['stars_dif'] = stars_dif
         item['open_issues'] = primary_stats['open_issues']
         item['open_prs'] = primary_stats['open_prs']
+        if primary_stats.get('issues_disabled'):
+            item['issues_disabled'] = True
+        else:
+            item.pop('issues_disabled', None)
         item['created'] = primary_stats['created']
         item['license'] = primary_stats['license']
         item['stars_provider'] = stars_provider

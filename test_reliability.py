@@ -135,6 +135,17 @@ class ReliabilityTests(unittest.TestCase):
             [('?', '?'), ('6', '4'), ('3', '0')],
         )
 
+    def test_disabled_tracker_hides_old_issues_and_keeps_pull_requests(self):
+        data = {
+            'disabled': {'open_issues': 3, 'open_prs': 1, 'issues_disabled': True},
+            'empty': {'open_issues': 0, 'open_prs': 1},
+        }
+        rows, _, keys = validate_outputs.parse_data_js(yaml_2_js.generate_data_js(data))
+        self.assertEqual(
+            [(row[keys.index('open_issues')], row[keys.index('open_prs')]) for row in rows],
+            [('Disabled on GitHub', '1'), ('0', '1')],
+        )
+
     def test_daily_script_versions_are_idempotent_and_local(self):
         paths = ['data.js', 'star-history.js', 'js/osc-lib.js', 'js/osc.js']
         external = '<script src="https://example.org/js/osc.js"></script>'

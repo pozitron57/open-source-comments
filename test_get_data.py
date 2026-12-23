@@ -226,6 +226,7 @@ class GetDataTests(unittest.TestCase):
             'working': {
                 'source': working_source['url'],
                 'stars': 10,
+                'issues_disabled': True,
             },
         }
         history = empty_history()
@@ -235,6 +236,7 @@ class GetDataTests(unittest.TestCase):
             'created': '2020‑01‑01',
             'open_issues': 3,
             'open_prs': 1,
+            'issues_disabled': False,
             'license': 'MIT',
             'last_commit': '2026‑07‑30',
         }
@@ -264,6 +266,7 @@ class GetDataTests(unittest.TestCase):
         self.assertIn('API unavailable', data['example']['update_warning'])
         self.assertIn('update_warning_at', data['example'])
         self.assertNotIn('update_warning', data['working'])
+        self.assertNotIn('issues_disabled', data['working'])
         send_alert.assert_called_once()
         atomic_write.assert_called_once()
         self.assertEqual(history['dates'], [str(get_data.date.today())])
@@ -351,6 +354,33 @@ class GetDataTests(unittest.TestCase):
             'github star count decreased',
             'github stars decreased from 100 to 80',
         )
+
+    def test_github_skips_pulls_only_for_zero_combined_count(self):
+        source = {
+            'api_url': 'https://api.github.com/repos/example/repository',
+            'url': 'https://github.com/example/repository',
+        }
+        for enabled, total in ((True, 0), (False, 0), (False, 4)):
+            repository = {
+                'stargazers_count': 10,
+                'created_at': '2020-01-01T00:00:00Z',
+                'html_url': source['url'],
+                'has_issues': enabled,
+                'open_issues_count': total,
+            }
+            with self.subTest(enabled=enabled, total=total), patch(
+                'get_data.fetch_json', return_value=(repository, {}, source['api_url'])
+            ), patch('get_data.github_commit_date', return_value='2026‑07‑30'), patch(
+                'get_data.github_open_pull_request_count', return_value=1
+            ) as pulls:
+                stats = get_data.fetch_github_repo(source, None, {})
+                self.assertEqual(stats['issues_disabled'], not enabled)
+                if total == 0:
+                    pulls.assert_not_called()
+                    self.assertEqual((stats['open_issues'], stats['open_prs']), (0, 0))
+                else:
+                    pulls.assert_called_once()
+                    self.assertEqual((stats['open_issues'], stats['open_prs']), (3, 1))
 
     def test_github_pull_request_count_without_link_header_is_page_length(self):
         api_url = 'https://api.github.com/repos/example/repository'

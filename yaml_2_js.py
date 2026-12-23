@@ -212,6 +212,8 @@ def generate_data_js(data):
             elif field == 'open_issues' and item.get('open_prs') is None:
                 # Older snapshots include pull requests in open_issues.
                 row.append('?')
+            elif field == 'open_issues' and item.get('issues_disabled'):
+                row.append('Disabled on GitHub')
             elif field == 'license':
                 row.append(license_html(item))
             elif field in item:

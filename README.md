@@ -40,6 +40,13 @@ Inspired by [staticsitegenerators.net](http://staticsitegenerators.net).
     - creation date,
     - license.
 
+- GitHub's `open_issues_count` includes pull requests. When the total is
+  positive, the updater fetches the number of open PRs and subtracts it.
+  Disabled trackers can still contribute old issues to the total. The
+  updater keeps those counts in the history and sets `issues_disabled: true`
+  in `data.yaml` while GitHub Issues is disabled. The table shows a dash
+  for issues and the project record explains why. PRs remain visible.
+
 - Historical repository-derived data are stored in `apigh/history.json`. It keeps
   only value changes for the fields used by the page (`stars`, `stars_total`,
   `stars_github`, `stars_gitlab`, `open_issues`, `open_prs`, `created`,

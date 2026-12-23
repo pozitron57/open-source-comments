@@ -269,10 +269,12 @@ function renderTable() {
     });
     keys.forEach(function (key) {
       var numeric = lib.NUMERIC_KEYS.indexOf(key) !== -1;
+      var disabledIssues = key === 'open_issues' && row.fields[key] === 'Disabled on GitHub';
       var td = el('td', {
         class: 'col-' + key + ' cell-' + key + (numeric ? ' num' : ''),
         title: key === 'stars' || key === 'stars_dif' ? null : row.fields[key] || null,
-      }, renderCell(row, key));
+        'aria-label': disabledIssues ? row.fields[key] : null,
+      }, disabledIssues ? EM_DASH : renderCell(row, key));
       tr.appendChild(td);
     });
     body.appendChild(tr);
