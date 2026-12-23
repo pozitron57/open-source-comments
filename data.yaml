@@ -2941,14 +2941,15 @@ Garrul:
     name: "Garrul"
     demo: "https://garrul.com/#comments"
     docker: "no"
-    js_kB: 61
+    js_kB: 96
     css_kB: ""
     language: "TypeScript"
     db: "Cloudflare D1 (SQLite)"
-    moderation: "Queue in the admin UI: approve, mark as spam or delete; user management
-        and bans"
-    mail_notification: "Reply notifications with double opt-in and digests, moderator
-        digest; requires a Resend key"
+    moderation: "Approve, mark as spam or delete comments in the admin queue or via
+        optional Telegram and Discord bots. Admins can manage and ban users."
+    mail_notification: "Digests of new comments in subscribed threads. Double opt-in
+        unless signed in with the same verified GitHub or Google email. Optional
+        moderator digest. Requires a Resend or Brevo API key and a verified sender."
     dependency: "Cloudflare account (Workers, D1, KV, Turnstile); runs nowhere else"
     webmention: "no"
     rss: "yes"
@@ -2956,12 +2957,13 @@ Garrul:
         Akismet or Workers AI"
     bad_words_list: "yes"
     use_cookies: "yes"
-    avatar: "from the OAuth provider"
+    avatar: "OAuth provider avatar or a generated identicon"
     markdown_support: "yes"
     nested_comments: "yes"
     provided_hosting: "no"
     collapse_comments: "yes"
-    display_images: "no"
+    display_images: "yes (optional uploads for signed-in users via a Cloudflare R2
+        bucket with a custom domain)"
     sort: "newest, oldest, top"
     hide_long_threads: "yes"
     anonymous_comments: "yes"
@@ -2972,14 +2974,14 @@ Garrul:
     edit: "within configurable time"
     vote: "up/down and emoji reactions"
     preview: "yes"
-    updated: "2026-08-20"
+    updated: "2026-12-23"
     created: "2026‑05‑17"
     rate_limit: "yes"
     paging: "yes"
     static: "no"
-    description: "Comments for static sites running on Cloudflare Workers: no container,
-        no VPS, no database server, but Cloudflare only. Read more in a [post](https://sumguy.com/why-i-built-garrul/)
-        by author."
+    description: "Runs only on Cloudflare Workers. No container, VPS or database server
+        to manage. Imports comments from Disqus, Remark42, Comentario, Isso and Cusdis.
+        [Why the author built Garrul](https://sumguy.com/why-i-built-garrul/)."
     license: "Apache-2.0"
     open_issues: 7
     last_committed: "2026‑12‑18"
