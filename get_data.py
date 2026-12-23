@@ -9,7 +9,7 @@ import time
 from datetime import date, datetime, timedelta
 from io import StringIO
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urlencode, urlparse
+from urllib.parse import parse_qs, quote, urlencode, urlparse
 from urllib.request import Request, urlopen
 
 import ruamel.yaml
@@ -359,6 +359,28 @@ def gitlab_open_merge_request_count(api_url, token, on_anomaly=None):
     return int(total)
 
 
+def github_open_pull_request_count(api_url, token, on_anomaly=None):
+    # With one result per page, the page number of the rel="last" link is the
+    # count. GitHub sends no Link header when everything fits on one page.
+    params = urlencode({'state': 'open', 'per_page': 1})
+    url = '{}/pulls?{}'.format(api_url, params)
+    data, headers, _final_url = fetch_json(
+        url,
+        github_headers(token),
+        on_anomaly=on_anomaly,
+    )
+    if not isinstance(data, list):
+        raise RuntimeError('API response for {} is not a list of pull requests'.format(url))
+    for link in (headers.get('Link') or '').split(','):
+        if 'rel="last"' in link:
+            last_url = link.split(';')[0].strip(' <>')
+            page = parse_qs(urlparse(last_url).query).get('page', [''])[0]
+            if not page.isdigit():
+                raise RuntimeError('API response for {} has invalid Link header: {!r}'.format(url, link))
+            return int(page)
+    return len(data)
+
+
 def fetch_github_repo(source, token, item, on_anomaly=None):
     api_data, _headers, final_url = fetch_json(
         source['api_url'],
@@ -399,11 +421,24 @@ def fetch_github_repo(source, token, item, on_anomaly=None):
         raise RuntimeError('GitHub returned an invalid default branch for {}'.format(api_url))
     last_commit = github_commit_date(api_url, default_branch, token, on_anomaly=on_anomaly)
 
+    # open_issues_count counts pull requests too.
+    open_prs = github_open_pull_request_count(api_url, token, on_anomaly=on_anomaly)
+    if open_prs > open_issues:
+        raise RuntimeError(
+            'GitHub reported {} open pull requests but only {} open issues and pull requests for {}'.format(
+                open_prs,
+                open_issues,
+                api_url,
+            )
+        )
+    open_issues -= open_prs
+
     return {
         'provider': 'github',
         'stars': stars,
         'created': api_date(api_data.get('created_at')),
         'open_issues': open_issues,
+        'open_prs': open_prs,
         'license': github_license(api_data, item),
         'last_commit': last_commit,
     }
@@ -426,7 +461,7 @@ def fetch_gitlab_repo(source, token, item, on_anomaly=None):
         raise RuntimeError('GitLab returned an invalid default branch for {}'.format(source['api_url']))
 
     open_issues = gitlab_open_issue_count(source['api_url'], token, on_anomaly=on_anomaly)
-    open_issues += gitlab_open_merge_request_count(
+    open_prs = gitlab_open_merge_request_count(
         source['api_url'],
         token,
         on_anomaly=on_anomaly,
@@ -443,6 +478,7 @@ def fetch_gitlab_repo(source, token, item, on_anomaly=None):
         'stars': stars,
         'created': api_date(api_data.get('created_at')),
         'open_issues': open_issues,
+        'open_prs': open_prs,
         'license': gitlab_license(api_data, item),
         'last_commit': last_commit,
     }
@@ -666,7 +702,7 @@ def main():
     snapshot = {}
     repository_issues = []
 
-    print('{:<27}{:<8}{:<6}{:<7}{}'.format('Name', 'Stars', 'Δ★', 'I+PR', 'Created'))
+    print('{:<27}{:<8}{:<6}{:<7}{:<7}{}'.format('Name', 'Stars', 'Δ★', 'Issues', 'PRs', 'Created'))
     for name, item in data.items():
         if 'pelican_static' in name:
             continue
@@ -746,6 +782,7 @@ def main():
         item['stars'] = stars
         item['stars_dif'] = stars_dif
         item['open_issues'] = primary_stats['open_issues']
+        item['open_prs'] = primary_stats['open_prs']
         item['created'] = primary_stats['created']
         item['license'] = primary_stats['license']
         item['stars_provider'] = stars_provider
@@ -764,6 +801,7 @@ def main():
             'stars_total': stars_total,
             'created': primary_stats['created'],
             'open_issues': primary_stats['open_issues'],
+            'open_prs': primary_stats['open_prs'],
             'license': primary_stats['license'],
         }
         for provider, provider_stars_value in provider_stars.items():
@@ -771,7 +809,7 @@ def main():
         if primary_stats['last_commit']:
             snapshot[name]['last_commit'] = primary_stats['last_commit']
 
-        print('{:<27}{:<8}{:<6}{:<7}{}'.format(name, stars, stars_dif, primary_stats['open_issues'], primary_stats['created']))
+        print('{:<27}{:<8}{:<6}{:<7}{:<7}{}'.format(name, stars, stars_dif, primary_stats['open_issues'], primary_stats['open_prs'], primary_stats['created']))
 
     if repository_issues:
         print(

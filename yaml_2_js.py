@@ -20,6 +20,7 @@ fields = [
     'name',
     'source',
     'open_issues',
+    'open_prs',
     'demo',
     'js_kB',
     'css_kB',
@@ -102,7 +103,8 @@ fields_dic={
     'last_committed':        'Updated (y‑m‑d)',
     'created':               'Created (y‑m‑d)',
     'license':               'License',
-    'open_issues':           'Open issues + PR',
+    'open_issues':           'Open issues',
+    'open_prs':              'Open pull requests',
     'unmaintained':          'Unmaintained',
 }
 

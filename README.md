@@ -24,8 +24,8 @@ Inspired by [staticsitegenerators.net](http://staticsitegenerators.net).
 
 - Historical repository-derived data are stored in `apigh/history.json`. It keeps
   only value changes for the fields used by the page (`stars`, `stars_total`,
-  `stars_github`, `stars_gitlab`, `open_issues`, `created`, `license`,
-  `last_commit`) instead of storing raw API
+  `stars_github`, `stars_gitlab`, `open_issues`, `open_prs`, `created`,
+  `license`, `last_commit`) instead of storing raw API
   responses for every repository every day.
 
 - `yaml_2_js.py` converts `data.yaml` to `data.js` (it defines three variables
@@ -164,9 +164,9 @@ python3 -m unittest -v test_get_data.py test_reliability.py
 - Check and add the information to make the table useful.
   I would appreciate adding a missing demo.
 
-- Where do I find a number of opened and closed issues? For example,
+- ~~Where do I find a number of opened and closed issues? For example,
   https://api.github.com/users/posativ/isso has `open_issues_count` and
-  `open_issues`, both equal to 131, whereas there are 110 issues and 21 PR.
+  `open_issues`, both equal to 131, whereas there are 110 issues and 21 PR.~~
 
 - ~~`apigh/<date>` folders store a lot of information which is never used.
   Need to extract only needed info from the files and remove the rest.~~

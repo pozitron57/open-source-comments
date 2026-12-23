@@ -126,6 +126,18 @@ class GetDataTests(unittest.TestCase):
             side_effect=[
                 (repository_data, {}, 'https://api.github.com/repositories/266566637'),
                 (commit_data, {}, canonical_api_url + '/commits/main'),
+                (
+                    [{'number': 1}],
+                    {
+                        'Link': (
+                            '<https://api.github.com/repositories/266566637/pulls'
+                            '?state=open&per_page=1&page=2>; rel="next", '
+                            '<https://api.github.com/repositories/266566637/pulls'
+                            '?state=open&per_page=1&page=4>; rel="last"'
+                        ),
+                    },
+                    canonical_api_url + '/pulls?state=open&per_page=1',
+                ),
             ],
         ) as fetch:
             stats = get_data.fetch_github_repo(
@@ -137,11 +149,17 @@ class GetDataTests(unittest.TestCase):
 
         self.assertEqual(item['source'], canonical_url)
         self.assertEqual(stats['stars'], 2200)
+        self.assertEqual(stats['open_issues'], 6)
+        self.assertEqual(stats['open_prs'], 4)
         notify.assert_called_once_with(
             'Repository moved permanently',
             'Repository moved: {} -> {}'.format(old_url, canonical_url),
         )
         self.assertEqual(fetch.call_args_list[1].args[0], canonical_api_url + '/commits/main')
+        self.assertEqual(
+            fetch.call_args_list[2].args[0],
+            canonical_api_url + '/pulls?state=open&per_page=1',
+        )
 
     def test_incomplete_redirect_response_is_an_error_not_zero_stars(self):
         source = {
@@ -215,6 +233,7 @@ class GetDataTests(unittest.TestCase):
             'stars': 20,
             'created': '2020‑01‑01',
             'open_issues': 3,
+            'open_prs': 1,
             'license': 'MIT',
             'last_commit': '2026‑07‑30',
         }
@@ -331,6 +350,66 @@ class GetDataTests(unittest.TestCase):
             'github star count decreased',
             'github stars decreased from 100 to 80',
         )
+
+    def test_github_pull_request_count_without_link_header_is_page_length(self):
+        api_url = 'https://api.github.com/repos/example/repository'
+        for page, expected in (([], 0), ([{'number': 7}], 1)):
+            with patch('get_data.fetch_json', return_value=(page, {}, api_url + '/pulls')):
+                self.assertEqual(
+                    get_data.github_open_pull_request_count(api_url, None),
+                    expected,
+                )
+
+    def test_more_pull_requests_than_combined_count_is_rejected(self):
+        source = {
+            'provider': 'github',
+            'api_url': 'https://api.github.com/repos/example/repository',
+            'url': 'https://github.com/example/repository',
+        }
+        repository_data = {
+            'stargazers_count': 10,
+            'created_at': '2020-01-01T00:00:00Z',
+            'open_issues_count': 2,
+            'html_url': source['url'],
+            'default_branch': 'main',
+        }
+        commit_data = {'commit': {'committer': {'date': '2026-07-30T00:00:00Z'}}}
+        pulls_link = (
+            '<https://api.github.com/repositories/1/pulls'
+            '?state=open&per_page=1&page=3>; rel="last"'
+        )
+
+        with patch(
+            'get_data.fetch_json',
+            side_effect=[
+                (repository_data, {}, source['api_url']),
+                (commit_data, {}, source['api_url'] + '/commits/main'),
+                ([{'number': 1}], {'Link': pulls_link}, source['api_url'] + '/pulls'),
+            ],
+        ):
+            with self.assertRaisesRegex(RuntimeError, '3 open pull requests but only 2'):
+                get_data.fetch_github_repo(source, None, {'source': source['url']})
+
+    def test_gitlab_issues_and_merge_requests_are_reported_separately(self):
+        source = {
+            'provider': 'gitlab',
+            'api_url': 'https://gitlab.com/api/v4/projects/example%2Frepository',
+            'url': 'https://gitlab.com/example/repository',
+        }
+        repository_data = {
+            'star_count': 10,
+            'created_at': '2020-01-01T00:00:00Z',
+            'default_branch': 'main',
+        }
+
+        with patch('get_data.fetch_json', return_value=(repository_data, {}, source['api_url'])):
+            with patch('get_data.gitlab_open_issue_count', return_value=5):
+                with patch('get_data.gitlab_open_merge_request_count', return_value=2):
+                    with patch('get_data.gitlab_commit_date', return_value='2026‑07‑30'):
+                        stats = get_data.fetch_gitlab_repo(source, None, {})
+
+        self.assertEqual(stats['open_issues'], 5)
+        self.assertEqual(stats['open_prs'], 2)
 
     def test_malformed_known_repository_url_is_not_silently_ignored(self):
         with self.assertRaisesRegex(RuntimeError, 'malformed repository'):
