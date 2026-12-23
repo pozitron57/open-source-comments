@@ -123,6 +123,18 @@ class ReliabilityTests(unittest.TestCase):
         self.assertIn('Update warning on 2026-07-30', rows[0][0])
         self.assertIn('owner&#x27;s rename', rows[0][0])
 
+    def test_daily_script_versions_are_idempotent_and_local(self):
+        paths = ['data.js', 'star-history.js', 'js/osc-lib.js', 'js/osc.js']
+        external = '<script src="https://example.org/js/osc.js"></script>'
+        html = ''.join('<script src="{}"></script>'.format(path) for path in paths) + external
+        first = md_to_html.version_scripts(html, '2026-12-22')
+        second = md_to_html.version_scripts(first, '2026-12-23')
+        self.assertEqual(second, md_to_html.version_scripts(second, '2026-12-23'))
+        self.assertNotIn('2026-12-22', second)
+        self.assertIn(external, second)
+        for path in paths:
+            self.assertIn('src="{}?v=2026-12-23"'.format(path), second)
+
     def test_markdown_renderer_refuses_missing_sections(self):
         with self.assertRaisesRegex(RuntimeError, 'must start with a section marker'):
             md_to_html.render_index('# Title\n', '<html></html>')
